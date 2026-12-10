@@ -8,17 +8,23 @@
 <meta name="description" content="Aviator game ki daily updates, tips aur community – Telegram channel free me join karein.">
 <meta name="theme-color" content="#0d0710">
 
-<!-- ===== META PIXEL (optional) =====
-     YOUR_PIXEL_ID ki jagah apni Pixel ID daalein aur yeh comment hata dein.
+<!-- Meta Pixel Code -->
 <script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','YOUR_PIXEL_ID');fbq('track','PageView');
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1490028946589770');
+fbq('track', 'PageView');
 </script>
-===================================== -->
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1490028946589770&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -102,7 +108,15 @@ var TELEGRAM_LINK = "https://t.me/+ZwQf97Xy3gk5N2I1";
 {
   var btn = document.getElementById('join');
   btn.href = TELEGRAM_LINK;
-  btn.addEventListener('click', function () { if (window.fbq) fbq('track', 'Lead'); });
+  // Button click par Meta Pixel "Lead" event bhejo, phir Telegram kholo
+  btn.addEventListener('click', function (e) {
+    if (!window.fbq) return;           // pixel load nahi hua to seedha link khulega
+    e.preventDefault();
+    var went = false;
+    function go() { if (!went) { went = true; window.location.href = TELEGRAM_LINK; } }
+    fbq('track', 'Lead');
+    setTimeout(go, 400);               // event jaane ke liye thoda samay, phir redirect
+  });
 
   // Plane + curve + multiplier animation (3.2s loop)
   var m = document.getElementById('m'), sv = document.getElementById('sv'),
