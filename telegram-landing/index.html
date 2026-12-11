@@ -98,7 +98,7 @@ h1 span{display:block}
 
   <!-- Member count: asli number yahan likhein, khali rahega to yeh line nahi dikhegi -->
   <p class="live" id="live" hidden><i></i><span id="mc"></span>&nbsp;members joined</p>
-  <p class="hurry">Join now – don't wait</p>
+  <p class="hurry">Tap karein, phir Telegram me <b>JOIN</b> dabayein</p>
 
   <a class="btn" id="join" href="https://t.me/+ZwQf97Xy3gk5N2I1" rel="noopener">
     <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.8 15.3l-.4 5.2c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .5 1.7.3 2-.9l3.6-17c.3-1.5-.6-2.1-1.6-1.7L1.4 9.9C0 10.4 0 11.3 1.2 11.6l5.4 1.7 12.6-7.9c.6-.4 1.1-.2.7.2"/></svg>
@@ -123,24 +123,38 @@ var MEMBERS = "";   // Apne channel ke ASLI members likhein, jaise "12,450". Kha
   // Event Setup Tool se alag Subscribe event mat banaiye, warna click do baar ginega.
   var sent = false;        // Subscribe ek page-visit me sirf ek baar
   var redirecting = false; // Telegram khulne ka intezaar chal raha hai
+
+  // Telegram APP seedha kholne ki koshish (tg://), taaki beech ka t.me web page na aaye.
+  // App na khule (install nahi / browser ne roka) to 1.5 sec baad normal t.me link khulega.
+  function openTelegram() {
+    var m = TELEGRAM_LINK.match(/t\.me\/\+([A-Za-z0-9_-]+)/);
+    if (!m) { window.location.href = TELEGRAM_LINK; return; }
+    var fallback = setTimeout(function () {
+      if (!document.hidden) window.location.href = TELEGRAM_LINK;
+    }, 1500);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) clearTimeout(fallback);      // app khul gaya, fallback ki zaroorat nahi
+    }, { once: true });
+    window.location.href = 'tg://join?invite=' + m[1];
+  }
+
   btn.addEventListener('click', function (e) {
     // Ctrl/Cmd-click, middle-click ya new-tab: browser ko apna kaam karne do
     var newTab = e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1;
-
     if (redirecting) { e.preventDefault(); return; }   // jaldi-jaldi dobara click: kuch nahi
 
-    if (!sent && typeof window.fbq === 'function') {
+    var hasPixel = typeof window.fbq === 'function';
+    if (!sent && hasPixel) {
       sent = true;
       fbq('track', 'Subscribe',
           { content_name: 'Join Telegram Button' },
           { eventID: 'sub-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
-      if (!newTab) {
-        e.preventDefault();
-        redirecting = true;
-        setTimeout(function () { window.location.href = TELEGRAM_LINK; }, 500);  // event jaane ka samay
-      }
     }
-    // fbq load na ho (ad-blocker etc.) to link seedha khul jayega
+    if (newTab) return;
+
+    e.preventDefault();
+    redirecting = true;
+    setTimeout(openTelegram, hasPixel ? 400 : 0);       // event jaane ka thoda samay
   });
 
   // Telegram se "Back" aakar page wapas aaye to button phir se kaam kare (event dobara nahi jayega)
