@@ -136,5 +136,31 @@ src="https://www.facebook.com/tr?id=1490028946589770&ev=PageView&noscript=1"
 
   <p class="disclaimer">18+ only. Sirf information ke liye, koi guarantee nahi. Real-money games me financial risk hai. Not affiliated with Meta or Telegram.</p>
 
+
+  <script>
+    /* Join button click -> Meta Pixel "Subscribe" event, phir Telegram khulega.
+       NOTE: Event Setup Tool me Subscribe ka koi event mat rakhiye, warna click do baar ginega. */
+    (function () {
+      var btn = document.getElementById('join-telegram');
+      var link = btn.href;
+      var sent = false;
+
+      btn.addEventListener('click', function (e) {
+        // Ctrl/Cmd-click, middle-click ya new-tab: event bhejo par browser ko apna kaam karne do
+        var newTab = e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1;
+
+        if (!sent && typeof window.fbq === 'function') {
+          sent = true;
+          fbq('track', 'Subscribe', { content_name: 'Join Telegram Button' });
+          if (!newTab) {
+            e.preventDefault();
+            // Event ko Meta tak pahunchne ka samay dekar Telegram kholo
+            setTimeout(function () { window.location.href = link; }, 500);
+          }
+        }
+        // fbq load na ho (ad-blocker etc.) to link seedha khul jayega
+      });
+    })();
+  </script>
 </body>
 </html>
