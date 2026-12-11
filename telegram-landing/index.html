@@ -66,6 +66,8 @@ h1 span{display:block}
 .btn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweep 2.6s ease-in-out infinite}
 .btn:active{transform:scale(.97)}
 .btn svg{width:22px;height:22px;flex:none}
+/* Click hamesha button (<a id="join">) par hi register ho, andar ke icon/text/chamak par nahi */
+.btn *,.btn:after{pointer-events:none}
 
 .badge{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--gold);text-transform:uppercase}
 .badge svg{width:13px;height:13px}
@@ -115,7 +117,18 @@ var TELEGRAM_LINK = "https://t.me/+ZwQf97Xy3gk5N2I1";
 var MEMBERS = "";   // Apne channel ke ASLI members likhein, jaise "12,450". Khali = line chhupi rahegi.
 /* ====================== */
 {
-  document.getElementById('join').href = TELEGRAM_LINK;
+  var btn = document.getElementById('join');
+  btn.href = TELEGRAM_LINK;
+
+  // Button click -> Meta Pixel custom event "JoinTelegram", phir Telegram khulega
+  btn.addEventListener('click', function (e) {
+    if (typeof window.fbq !== 'function') return;   // pixel na ho to seedha link khule
+    e.preventDefault();
+    var done = false;
+    function go() { if (!done) { done = true; window.location.href = TELEGRAM_LINK; } }
+    fbq('trackCustom', 'JoinTelegram', { content_name: 'Join Telegram Button' });
+    setTimeout(go, 500);   // event Meta tak jaane ka samay, phir redirect
+  });
   if (MEMBERS) {
     document.getElementById('mc').textContent = MEMBERS;
     document.getElementById('live').hidden = false;
