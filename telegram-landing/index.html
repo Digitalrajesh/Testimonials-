@@ -18,6 +18,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('set', 'autoConfig', false, '1490028946589770'); // Meta ke automatic button-click events band (double count rokne ke liye)
 fbq('init', '1490028946589770');
 fbq('track', 'PageView');
 </script>
@@ -101,7 +102,7 @@ h1 span{display:block}
 
   <a class="btn" id="join" href="https://t.me/+ZwQf97Xy3gk5N2I1" rel="noopener">
     <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.8 15.3l-.4 5.2c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .5 1.7.3 2-.9l3.6-17c.3-1.5-.6-2.1-1.6-1.7L1.4 9.9C0 10.4 0 11.3 1.2 11.6l5.4 1.7 12.6-7.9c.6-.4 1.1-.2.7.2"/></svg>
-    Join Telegram
+    Join Now on Telegram
   </a>
 
   <p class="badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l9 4v6c0 5.5-3.8 10.7-9 12-5.2-1.3-9-6.5-9-12V5z"/></svg> Private VIP Community</p>
@@ -120,20 +121,30 @@ var MEMBERS = "";   // Apne channel ke ASLI members likhein, jaise "12,450". Kha
 
   // Button click -> Meta Pixel "Subscribe" event (code se), phir Telegram khulega.
   // Event Setup Tool se alag Subscribe event mat banaiye, warna click do baar ginega.
-  var sent = false;
+  var sent = false;        // Subscribe ek page-visit me sirf ek baar
+  var redirecting = false; // Telegram khulne ka intezaar chal raha hai
   btn.addEventListener('click', function (e) {
-    // Ctrl/Cmd-click, middle-click ya new-tab: event bhejo par browser ko apna kaam karne do
+    // Ctrl/Cmd-click, middle-click ya new-tab: browser ko apna kaam karne do
     var newTab = e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1;
+
+    if (redirecting) { e.preventDefault(); return; }   // jaldi-jaldi dobara click: kuch nahi
+
     if (!sent && typeof window.fbq === 'function') {
-      sent = true;                                    // ek visit me Subscribe sirf ek baar
-      fbq('track', 'Subscribe', { content_name: 'Join Telegram Button' });
+      sent = true;
+      fbq('track', 'Subscribe',
+          { content_name: 'Join Telegram Button' },
+          { eventID: 'sub-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
       if (!newTab) {
         e.preventDefault();
+        redirecting = true;
         setTimeout(function () { window.location.href = TELEGRAM_LINK; }, 500);  // event jaane ka samay
       }
     }
     // fbq load na ho (ad-blocker etc.) to link seedha khul jayega
   });
+
+  // Telegram se "Back" aakar page wapas aaye to button phir se kaam kare (event dobara nahi jayega)
+  window.addEventListener('pageshow', function () { redirecting = false; });
   if (MEMBERS) {
     document.getElementById('mc').textContent = MEMBERS;
     document.getElementById('live').hidden = false;
