@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Madam Ji ke liye</title>
-<meta name="claude:search" content="An interactive romantic New Year 2027 greeting in Hinglish, from Sir Ji to Madam Ji. The reader breaks a wax seal, holds a heart scanner, pops balloons, answers a cheeky question and taps a clock to midnight, ending on a handwritten diary message. A rose and plum night sky, two little characters who walk closer at every step, music, sound effects and fireworks. Also a love letter, greeting card or proposal-style click-through page.">
+<meta name="claude:search" content="An interactive romantic New Year 2027 greeting in Hinglish, from Sir Ji to Madam Ji. The reader cracks a wax seal, reads a short handwritten letter, holds a heart scanner, pops balloons, answers a cheeky question and taps a clock to midnight, ending on a handwritten diary message. A rose and plum night sky, two little characters who walk closer at every step, music, sound effects and fireworks. Also a love letter, greeting card or proposal-style click-through page.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Kalam:wght@400;700&display=swap">
 <style>
@@ -57,14 +57,21 @@ section p{text-wrap:balance}section>p{margin:0;max-width:34ch}
 #env{position:relative;width:min(330px,82vw);aspect-ratio:33/22;perspective:900px;animation:bob 2.6s infinite alternate ease-in-out}
 @keyframes bob{to{transform:translateY(-10px) rotate(-1.5deg)}}
 #env>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#env .flap{transform-origin:50% 0;transition:transform .7s .25s}
-#env .letter{position:absolute;inset:8% 8% 10%;background:#fff7ec;color:var(--wine);border-radius:6px;font:700 25px/1.2 Kalam,cursive;padding-top:14px;opacity:0;transition:transform .9s .8s cubic-bezier(.3,1.3,.5,1),opacity .1s .5s}
-#env.open .flap{transform:rotateX(180deg)}
-#env.open .letter{opacity:1;transform:translateY(-62%)}
+#env .flap{z-index:4;transform-origin:50% 0;transition:transform .6s .15s,z-index 0s .45s}#env .pocket{z-index:3}#env .letter{z-index:2}#seal{z-index:5}
+#env .letter{position:absolute;inset:8% 8% 10%;background:#fff7ec;color:var(--wine);border-radius:6px;font:700 25px/1.2 Kalam,cursive;padding-top:14px;opacity:0;transition:transform 1s .75s cubic-bezier(.3,1.3,.5,1),opacity .1s .4s}
+#env.open .flap{transform:rotateX(180deg);z-index:1}#env.open{animation:none}#s0.opening h1,#s0.opening #hint{opacity:0}#s0 h1,#hint{transition:opacity .3s}
+#env.open .letter{opacity:1;transform:translateY(-46%)}
 #seal{position:absolute;left:50%;top:52%;width:92px;height:92px;margin:-46px;transition:transform .4s,opacity .4s}
 #seal svg{width:100%;height:100%;animation:beat 1.1s infinite}
 @keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.13)}}
 #env.open #seal{transform:scale(1.8) rotate(30deg);opacity:0}
+
+#env.jerk{animation:jerk .4s}
+@keyframes jerk{20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
+#seal .crack{opacity:0}#seal.c1 .k1,#seal.c2 .crack{opacity:1}
+#note{position:relative;width:min(480px,100%);background:#fff7ec;color:var(--wine);border-radius:6px;padding:22px 24px 18px;text-align:left;font:400 clamp(18px,5vw,22px)/1.4 Kalam,"Segoe Print",cursive;transform:rotate(-1deg);box-shadow:6px 6px 0 #d98e7d}
+#note p{margin:0 0 .55em;text-wrap:wrap}#note .top{font-weight:700;font-size:1.25em}#note .ps{color:#b3163f;font-weight:700;margin:0}
+#n0.wait{visibility:hidden}
 
 /* Scanner */
 #scan{position:relative;width:min(220px,50vw,30vh);aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -153,10 +160,13 @@ section p{text-wrap:balance}section>p{margin:0;max-width:34ch}
   <div id="env">
     <svg viewBox="0 0 330 220"><rect width="330" height="220" rx="10" fill="#d98e7d"/></svg>
     <div class="letter">Namaste Madam Ji</div>
-    <svg viewBox="0 0 330 220"><path d="M0 10L165 130L330 10V210Q330 220 320 220H10Q0 220 0 210Z" fill="#ffd3c0"/><path d="M4 217L165 108L326 217Q324 220 320 220H10Q6 220 4 217Z" fill="#ffc2ad"/><path class="flap" d="M8 0H322Q330 0 326 7L175 122Q165 129 155 122L4 7Q0 0 8 0Z" fill="#f7a994"/></svg>
-    <button id="seal" aria-label="Seal todkar chitthi kholiye"><svg viewBox="0 0 100 100"><path d="M50 4Q62 2 70 11Q84 12 88 25Q99 34 95 48Q99 63 88 72Q84 87 69 89Q60 99 47 95Q32 98 25 87Q11 83 10 69Q0 59 5 46Q2 31 14 24Q19 10 34 11Q41 3 50 4Z" fill="#b3163f"/><circle cx="50" cy="50" r="34" fill="#d42a55"/><path d="M50 70Q26 53 30 39Q38 27 50 40Q62 27 70 39Q74 53 50 70Z" fill="#ffe3d6"/></svg></button>
+    <svg class="pocket" viewBox="0 0 330 220"><path d="M0 10L165 130L330 10V210Q330 220 320 220H10Q0 220 0 210Z" fill="#ffd3c0"/><path d="M4 217L165 108L326 217Q324 220 320 220H10Q6 220 4 217Z" fill="#ffc2ad"/></svg>
+    <svg class="flap" viewBox="0 0 330 220"><path d="M8 0H322Q330 0 326 7L175 122Q165 129 155 122L4 7Q0 0 8 0Z" fill="#f7a994"/></svg>
+    <button id="seal" aria-label="Seal todkar chitthi kholiye"><svg viewBox="0 0 100 100"><path d="M50 4Q62 2 70 11Q84 12 88 25Q99 34 95 48Q99 63 88 72Q84 87 69 89Q60 99 47 95Q32 98 25 87Q11 83 10 69Q0 59 5 46Q2 31 14 24Q19 10 34 11Q41 3 50 4Z" fill="#b3163f"/><circle cx="50" cy="50" r="34" fill="#d42a55"/><path d="M50 70Q26 53 30 39Q38 27 50 40Q62 27 70 39Q74 53 50 70Z" fill="#ffe3d6"/><g fill="none" stroke="#5b1233" stroke-width="3" stroke-linejoin="round"><path class="crack k1" d="M50 6L43 24L54 36L46 52"/><path class="crack" d="M46 52L60 64L52 78L58 95M46 52L28 60L18 74"/></g></svg></button>
   </div>
-  <p>Bhejne wale: aapke Sir Ji. Sound on rakhiye aur laal seal ko chhuiye.</p>
+  <p id="hint" aria-live="polite"></p>
+  <article id="note" hidden></article>
+  <button class="btn" id="n0" hidden>Muskura di, ab aage chaliye</button>
 </section>
 
 <section id="s1" hidden>
@@ -219,6 +229,13 @@ section p{text-wrap:balance}section>p{margin:0;max-width:34ch}
 <script>
 {
 /* ---------- Yahan se text badal sakte ho ---------- */
+const HINT=['Bhejne wale: aapke Sir Ji. Sound on rakhiye aur laal seal ko chhuiye.','Are aaram se Madam Ji, andar Sir Ji ka dil rakha hai!','Bas ek baar aur... chitthi thodi sharma rahi hai.'];
+const NOTE=['Madam Ji,',
+ 'Kab se soch raha tha ki baat kahan se shuru karun...',
+ 'Jab aap "Sir Ji" bolti ho na, din bhar ki thakaan wahin utar jaati hai.',
+ 'Kehna bahut kuch hota hai, par aapke saamne dil tez chalta hai aur zubaan band ho jaati hai.',
+ 'Isliye ye chhoti si duniya banayi hai. Sirf aapke liye.',
+ 'P.S. Rona mana hai, muskurana compulsory hai.'];
 const VAADE=[
  'Galti kisi ki bhi ho, pehla sorry Sir Ji ka hi hoga.',
  'Plate ka aakhri golgappa hamesha Madam Ji ka rahega.',
@@ -232,6 +249,7 @@ const MSG=[
  ['Madam Ji, mujhe aapse','sirf mohabbat nahi hai,','har subah ki chai aur har raat','ki baat aapke saath baantni hai...! 🥺❤️'],
  ['Apni hasi, apne sapne,','apni saari bakwaas bhi,','sabse pehle aapko sunani hai...! 🫶'],
  ['Duniya ke liye aap abhi','meri hone wali ho,','par is dil ne to kab ka','aapko apna maan liya hai...!'],
+ ['Thoda ziddi hoon, thoda pagal bhi,','par jaisa bhi hoon,','poora ka poora aapka hoon...! 🥹'],
  ['Bas 2027 mein bhi aapka','haath mere haath mein rahe,','kyunki saal chahe jo bhi aaye,','mujhe har saal aap hi chahiye...! ❤️']];
 const SIGN=['Love you,','my forever person...! ❤️','— Sirf aapke, Sir Ji'];
 const KISS=['Pakad li! Ab ise sambhal kar rakhiyega.','Ek aur? Madam Ji, aap to lalchi nikli.','Stock khatam nahi hoga, Sir Ji ne godown bhar rakha hai.','Ab ek wapas bhi bhej dijiye, Sir Ji wait kar rahe hain.'];
@@ -322,7 +340,19 @@ function go(n){
   if(n)noise(0,.35,.25,1500,'bandpass');
 }
 
-$('seal').onclick=()=>{if($('env').classList.contains('open'))return;audio();$('env').classList.add('open');popS();chime([67,72,76,79,84]);from($('seal'),34,'heart',9);later(()=>chime([76,79,84,88]),900);later(()=>go(1),2500)};
+let crack=0;
+const lub=t=>{note(62,t,.18,.5,'sine',42);note(52,t+.2,.22,.4,'sine',36)};
+$('seal').onclick=()=>{if(crack>2)return;audio();crack++;
+  if(crack<3){$('seal').className='c'+crack;$('hint').textContent=HINT[crack];const e=$('env');e.classList.remove('jerk');void e.offsetWidth;e.classList.add('jerk');noise(0,.09,.8,3500,'highpass');note(300+crack*120,0,.2,.25,'triangle',160);from($('seal'),8+crack*5,'heart',6);return}
+  $('env').classList.remove('jerk');$('env').classList.add('open');$('s0').classList.add('opening');popS();chime([67,72,76,79,84]);from($('seal'),40,'heart',10);
+  for(let i=0;i<9;i++)later(()=>from($('seal'),6,'heart',9),700+i*130);later(()=>{noise(0,.4,.3,1500,'bandpass');chime([76,79,84,88])},800);later(letter,2700)};
+function letter(){$('env').hidden=$('hint').hidden=true;$('s0').querySelector('h1').hidden=true;$('note').hidden=$('n0').hidden=false;$('n0').classList.add('wait');
+  let w=.4;$('note').innerHTML=NOTE.map((t,i)=>{const d=Math.max(.6,t.length*.026),h=`<p class="ln ${i?i===NOTE.length-1?'ps':'':'top'}" style="animation:write ${d}s ${w}s both linear">${t}</p>`;w+=d+.35;return h}).join('');
+  $('note').classList.add('pop');for(let i=0;i<w/1.1;i++)later(()=>lub(0),i*1100);
+  later(ready,w*1000)}
+const ready=()=>{if(!$('n0').classList.contains('wait'))return;$('n0').classList.remove('wait');$('n0').classList.add('pop');chime();from($('note'),30,'heart',9)};
+$('note').onclick=()=>{for(const p of $('note').children)p.style.animation='none';ready()};
+$('n0').onclick=()=>go(1);
 
 let sc=0,hold=false,done1=false,lastT=0,note1=0;
 const paint=()=>{$('fill').setAttribute('y',190-1.74*sc);$('pct').textContent=Math.round(sc)+'%'};
@@ -354,7 +384,7 @@ const dodge=e=>{e.preventDefault();if(performance.now()-lastNo<260||nos>=5)retur
   $('no').style.transform=`translate(${x}px,${R(0,my)}px) rotate(${R(-14,14)}deg)`;$('nosay').textContent=NAHI[nos++];$('yes').style.setProperty('--s',1+nos*.07);
   if(nos===5){popS();from($('no'),20,'heart',6);$('no').hidden=true;$('yes').focus({preventScroll:true})}};
 for(const e of ['pointerenter','pointerdown','click'])$('no').addEventListener(e,dodge);
-$('yes').onclick=()=>{if($('yes').disabled)return;$('yes').disabled=true;audio();chime([72,76,79,84,88,91]);from($('yes'),60,'heart',12);$('no').hidden=true;$('nosay').textContent='Record ho gaya! Ab mukar nahi sakti, Madam Ji.';near(3);later(()=>go(4),2400)};
+$('yes').onclick=()=>{if($('yes').disabled)return;$('yes').disabled=true;audio();chime([72,76,79,84,88,91]);from($('yes'),60,'heart',12);$('no').hidden=true;$('nosay').textContent='Bas, yahi sunna tha! Sir Ji ka dil abhi abhi naach utha.';near(3);later(()=>go(4),2400)};
 
 let tk=0;
 const hands=()=>{$('mh').style.transform=`rotate(${-30+tk*6}deg)`;$('hh').style.transform=`rotate(${-2.5+tk*.5}deg)`};
@@ -365,12 +395,12 @@ function midnight(){$('tick').style.display='none';$('boom').hidden=false;$('fla
   for(let i=0;i<3;i++)gong(i*1.1);chime([60,64,67,72,76,79,84],.07);near(4);for(let i=0;i<11;i++)later(rocket,i*400);later(final,5000)}
 
 function final(){let w=.9;const line=(t,s)=>{const d=Math.max(.5,t.length*.032),h=`<span class="ln" style="--w:${w.toFixed(2)}s;--t:${d.toFixed(2)}s">${t}</span>`;w+=d+(s||.05);return h};
-  $('msg').innerHTML=MSG.map((p,i)=>{later(()=>chime([[72,76],[74,79],[76,81],[79,84]][i],.14),w*1000);return'<p>'+p.map((t,j)=>line(t,j===p.length-1?.4:0)).join('')+'</p>'}).join('');
+  $('msg').innerHTML=MSG.map((p,i)=>{later(()=>chime([[72,76],[74,79],[76,81],[77,81],[79,84]][i],.14),w*1000);return'<p>'+p.map((t,j)=>line(t,j===p.length-1?.4:0)).join('')+'</p>'}).join('');
   $('sign').innerHTML=SIGN.map(t=>line(t,.25)).join('');later(()=>{chime();from($('diary'),50,'heart',11)},w*1000);go(5)}
 let ks=0;
 $('kiss').onclick=()=>{audio();$('kissline').textContent=KISS[ks++%4];note(500,0,.09,.25,'sine',1500);noise(.05,.06,.4,3000,'bandpass');chime([84,88],.1);from($('kiss'),36,'heart',11);if(ks%2===0)rocket()};
 $('again').onclick=reset;
-function reset(){timers.forEach(clearTimeout);timers=[];sc=0;hold=done1=false;nos=px=tk=ks=0;paint();hands();balloons();$('env').classList.remove('open');$('n1').hidden=$('n2').hidden=$('boom').hidden=true;$('tick').style.display='contents';
+function reset(){timers.forEach(clearTimeout);timers=[];sc=0;hold=done1=false;nos=px=tk=ks=0;paint();hands();balloons();crack=0;$('seal').className='';$('env').className='';$('s0').className='';$('s0').querySelector('h1').hidden=$('env').hidden=$('hint').hidden=false;$('note').hidden=$('n0').hidden=true;$('hint').textContent=HINT[0];$('n1').hidden=$('n2').hidden=$('boom').hidden=true;$('tick').style.display='contents';
   $('scansay').textContent='Scanner taiyaar hai, bas aapka intezaar hai.';$('slip').textContent='Paanch gubbare, paanch vaade. Phodiye!';$('nosay').textContent='Soch samajhkar jawab dijiye. Dono button bilkul imaandaar hain.';$('ticksay').textContent='Bas paanch baar chhuna hai.';
   $('ask').hidden=$('no').hidden=$('yes').disabled=false;$('no').style.transform='';$('yes').style.setProperty('--s',1);near(0);go(0)}
 reset();
